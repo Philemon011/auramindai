@@ -63,9 +63,15 @@ const team = [
   },
   {
     image: "/images/team/lumiere-etounde.png",
-    name: "Lumière ETOUNDE",
+    name: "Philémon ETOUNDE",
     role: "Web Developer — AURAMIND AI",
     bio: "En charge du développement web, il contribue à la conception et à l’évolution de la plateforme AURAMIND AI. Il veille à mettre en place des fonctionnalités performantes et une expérience utilisateur intuitive pour faciliter l’accès aux masterclasses, aux formations et aux ressources proposées.",
+  },
+  {
+    image: "/images/team/noa-edouard-siamous.jpeg",
+    name: "Noa-Edouard SIADOUS",
+    role: "Community Manager — AURAMIND AI",
+    bio: "Créatif et passionné par la communication digitale, il est la voix de notre communauté. À travers des contenus inspirants et des échanges dynamiques, il fait rayonner AURAMIND AI et contribue à fédérer une communauté engagée autour de l’intelligence artificielle et de l’innovation.",
   },
 ];
 

@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "auramind-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "moisson-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../moisson", "run", "dev", "--", "-p", "3100"],
+      "port": 3100
+    },
+    {
+      "name": "moisson-capture",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set NEXT_PUBLIC_SITE_URL=https://moisson-recensement.vercel.app&& npm --prefix ../moisson run dev -- -p 3100"],
+      "port": 3100
+    }
+  ]
+}

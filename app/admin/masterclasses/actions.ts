@@ -70,6 +70,25 @@ export interface MasterclassInput {
   host_name: string;
 }
 
+type MasterclassStatus = "scheduled" | "live" | "ended" | "archived";
+
+// Le <input type="datetime-local"> envoie "YYYY-MM-DDTHH:mm" sans fuseau,
+// que Postgres stocke en UTC (et que la page d'édition réaffiche en UTC) :
+// on l'interprète donc aussi en UTC ici pour comparer avec l'heure actuelle.
+function isInPast(scheduledAt: string) {
+  const hasTimezone = /(Z|[+-]\d{2}:?\d{2})$/.test(scheduledAt);
+  const date = new Date(hasTimezone ? scheduledAt : `${scheduledAt}Z`);
+  return !Number.isNaN(date.getTime()) && date.getTime() < Date.now();
+}
+
+// Statut à enregistrer selon la date : une date passée → "ended",
+// une date future sur une session "ended" → de nouveau "scheduled".
+// Une session en direct ou archivée garde toujours son statut.
+function statusForDate(scheduledAt: string, current: MasterclassStatus = "scheduled"): MasterclassStatus {
+  if (current === "live" || current === "archived") return current;
+  return isInPast(scheduledAt) ? "ended" : "scheduled";
+}
+
 export async function createMasterclass(input: MasterclassInput) {
   const supabase = await createClient();
 
@@ -86,6 +105,7 @@ export async function createMasterclass(input: MasterclassInput) {
     .insert({
       ...input,
       price: input.type === "free" ? null : input.price,
+      status: statusForDate(input.scheduled_at),
       created_by: user.id,
     })
     .select("id")
@@ -103,11 +123,22 @@ export async function createMasterclass(input: MasterclassInput) {
 export async function updateMasterclass(id: string, input: MasterclassInput) {
   const supabase = await createClient();
 
+  const { data: current } = await supabase
+    .from("masterclasses")
+    .select("status")
+    .eq("id", id)
+    .single();
+
+  if (!current) {
+    return { error: "Cette masterclass est introuvable." };
+  }
+
   const { error } = await supabase
     .from("masterclasses")
     .update({
       ...input,
       price: input.type === "free" ? null : input.price,
+      status: statusForDate(input.scheduled_at, current.status as MasterclassStatus),
     })
     .eq("id", id);
 
