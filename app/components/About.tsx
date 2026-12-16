@@ -73,6 +73,14 @@ const team = [
     role: "Community Manager — AURAMIND AI",
     bio: "Créatif et passionné par la communication digitale, il est la voix de notre communauté. À travers des contenus inspirants et des échanges dynamiques, il fait rayonner AURAMIND AI et contribue à fédérer une communauté engagée autour de l’intelligence artificielle et de l’innovation.",
   },
+  {
+    image: "/images/team/aubin-ngami-likibi.jpg",
+    // Portrait vertical : on cadre sur le visage, situé dans le haut de la photo.
+    imagePosition: "50% 22%",
+    name: "Aubin NGAMI-LIKIBI",
+    role: "Community Assistant — AURAMIND AI",
+    bio: "Dynamique, créative et attentive, elle accompagne la gestion et l’animation de notre communauté. Elle contribue à la création de contenus, au suivi des interactions et au développement d’une communication authentique, tout en portant les valeurs d’AURAMIND AI.",
+  },
 ];
 
 export function About() {
@@ -240,6 +248,7 @@ export function About() {
       src={member.image}
       alt={member.name}
       className="h-20 w-20 rounded-full object-cover object-center"
+      style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
     />
 
     <h4 className="mt-6 font-body text-[17px] font-semibold text-foreground">
